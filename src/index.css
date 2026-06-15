@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* =========================================================
+   ANIMAÇÕES DE ENTRADA (cascata, padrão "VANGUARD")
+========================================================= */
+@layer utilities {
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* status "ao vivo" — herdado da Select Vida */
+  @keyframes dot-ping {
+    0% { box-shadow: 0 0 0 0 rgba(52, 199, 123, 0.55); }
+    70% { box-shadow: 0 0 0 6px rgba(52, 199, 123, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(52, 199, 123, 0); }
+  }
+
+  /* flutuação suave — usada em badges/chips */
+  @keyframes float-soft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .animate-fade-up {
+    opacity: 0;
+    animation: fade-up 0.8s ease-out forwards;
+  }
+  .animate-fade-up-delay-1 {
+    opacity: 0;
+    animation: fade-up 0.8s ease-out 0.2s forwards;
+  }
+  .animate-fade-up-delay-2 {
+    opacity: 0;
+    animation: fade-up 0.8s ease-out 0.4s forwards;
+  }
+  .animate-fade-up-delay-3 {
+    opacity: 0;
+    animation: fade-up 0.8s ease-out 0.6s forwards;
+  }
+  .animate-fade-up-delay-4 {
+    opacity: 0;
+    animation: fade-up 0.8s ease-out 0.8s forwards;
+  }
+  .animate-fade-in {
+    opacity: 0;
+    animation: fade-in 0.8s ease-out forwards;
+  }
+  .animate-fade-in-delay {
+    opacity: 0;
+    animation: fade-in 0.8s ease-out 0.3s forwards;
+  }
+  .animate-scale-in {
+    opacity: 0;
+    animation: scale-in 0.6s ease-out forwards;
+  }
+  .animate-dot-ping {
+    animation: dot-ping 2s infinite;
+  }
+  .animate-float-soft {
+    animation: float-soft 6s ease-in-out infinite;
+  }
+
+  /* Texto em gradiente de marca — variante para fundos claros (original Select Vida) */
+  .text-gradient-brand {
+    background-image: linear-gradient(135deg, #5B2C6F 0%, #7E5A99 55%, #9D84B3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Texto em gradiente de marca — variante clara, para sobre vídeo/fundo escuro */
+  .text-gradient-brand-light {
+    background-image: linear-gradient(135deg, #ECE2F3 0%, #9D84B3 60%, #FFFFFF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
